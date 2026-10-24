@@ -1,0 +1,21 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.product-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: $space-8;
+  border-top: $rule-heavy;
+  border-bottom: $rule-ink;
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Skeleton filtrów to jeden pasek na całą szerokość
+.product-filters > .skeleton {
+  grid-column: 1 / -1;
+  height: 3.5rem !important;
+  margin-block: $space-2;
+}
