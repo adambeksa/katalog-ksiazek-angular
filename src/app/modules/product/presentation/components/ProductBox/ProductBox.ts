@@ -4,11 +4,21 @@ import { TranslatePipe } from '../../../../../i18n';
 import { ROUTES } from '../../../../../app.routes';
 import type { IProduct } from '../../../domain/interfaces/IProduct.interface';
 
+const EMPTY_IMAGE =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 @Component({
   selector: 'div[app-product-box]',
   imports: [RouterLink, TranslatePipe],
   template: `
-    <img class="product-box__image" [src]="product().image" [alt]="product().name" />
+    <img
+      class="product-box__image"
+      [src]="product().image"
+      [alt]="product().name"
+      loading="lazy"
+      decoding="async"
+      (error)="onImageError($event)"
+    />
     <div class="product-box__info">
       <h3 class="product-box__title">{{ product().name }}</h3>
       <div class="product-box__meta">
@@ -33,4 +43,10 @@ export class ProductBox {
   readonly product = input.required<IProduct>();
 
   protected readonly ROUTES = ROUTES;
+
+  // Transparent pixel: on a broken cover the tinted .product-box__image background shows instead
+  protected onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    if (img.src !== EMPTY_IMAGE) img.src = EMPTY_IMAGE;
+  }
 }
